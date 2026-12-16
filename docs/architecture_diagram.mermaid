@@ -1,0 +1,43 @@
+graph TD
+    subgraph Client ["Interactive UI Layer (Streamlit)"]
+        UI["app.py (st.navigation & st.Page)"]
+        SC["app_pages/symptom_checker.py"]
+        MA["app_pages/model_analytics.py"]
+        AA["app_pages/architecture_about.py"]
+        PDF["utils/streamlit_pdf.py (FPDF2)"]
+    end
+
+    subgraph Cache ["Streamlit Cache & State (utils/app_state.py)"]
+        CacheRes["@st.cache_resource (DiseasePredictor)"]
+        CacheData["@st.cache_data (Catalog, Metadata, Audit)"]
+    end
+
+    subgraph Core ["ML Pipeline & Inference (ml/)"]
+        DataLoader["data_loader.py (Deduplication & 131 Features)"]
+        Train["train.py (Holdout + 5-Fold CV + Partial Eval)"]
+        Predictor["predictor.py (Top-3 Ranking & Evidence)"]
+        DB["disease_db.py (41 Clinical Profiles)"]
+    end
+
+    subgraph Artifacts ["Model Artifacts & Raw Data"]
+        Models["saved_model/*.joblib (Soft Voting, MNB, RF, LR, SVM, GB, DT)"]
+        Meta["saved_model/model_metadata.json & evaluation_report.json"]
+        CSV["dataset/training_data.csv & test_data.csv"]
+    end
+
+    UI --> SC
+    UI --> MA
+    UI --> AA
+    SC --> CacheRes
+    SC --> CacheData
+    MA --> CacheData
+    CacheRes --> Predictor
+    CacheData --> DataLoader
+    DataLoader --> CSV
+    Train --> DataLoader
+    Train --> Models
+    Train --> Meta
+    Predictor --> Models
+    Predictor --> Meta
+    Predictor --> DB
+    SC --> PDF

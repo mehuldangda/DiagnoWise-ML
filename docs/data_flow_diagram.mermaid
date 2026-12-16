@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor User as User
+    participant UI as Streamlit UI (symptom_checker.py)
+    participant Engine as Inference Engine (ml/predictor.py)
+    participant ML as Soft Voting Ensemble (.joblib)
+    participant KB as Disease DB (ml/disease_db.py)
+    participant PDF as PDF Generator (utils/streamlit_pdf.py)
+
+    User->>UI: Select symptoms (e.g. ["itching", "skin_rash"])
+    UI->>Engine: predict(input_symptoms)
+    Engine->>Engine: Normalize, deduplicate & build 131-dim binary vector
+    Engine->>ML: model.predict_proba(vector)
+    ML-->>Engine: Probability distribution across 41 classes
+    Engine->>Engine: Rank Top-3 & compute profile symptom matches
+    Engine->>KB: Fetch description, severity, precautions & specialist
+    KB-->>Engine: Clinical metadata
+    Engine-->>UI: Structured prediction result + disclaimer
+    UI->>User: Render KPIs, Altair chart, badges & precautions
+    opt Export Clinical Summary PDF
+        User->>UI: Click "Download clinical PDF report"
+        UI->>PDF: generate_health_report_pdf(result)
+        PDF-->>UI: Dynamic-layout PDF bytes
+        UI-->>User: Browser download
+    end

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: diagnowise-streamlit
+    env: python
+    buildCommand: pip install -r requirements.txt && python -c "import os; os.path.exists('saved_model/soft_voting_ensemble.joblib') or __import__('ml.train').train.ModelTrainer().train_all()"
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.12

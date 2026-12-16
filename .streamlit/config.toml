@@ -1,0 +1,43 @@
+[server]
+headless = true
+
+[theme]
+primaryColor = "#0D9488"
+font = "'Inter', -apple-system, BlinkMacSystemFont, sans-serif:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+baseRadius = "10px"
+buttonRadius = "8px"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+
+[theme.light]
+primaryColor = "#0D9488"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+borderColor = "#E2E8F0"
+greenColor = "#059669"
+orangeColor = "#D97706"
+redColor = "#DC2626"
+blueColor = "#0284C7"
+chartCategoricalColors = ["#0D9488", "#0284C7", "#6366F1", "#D97706", "#DC2626", "#64748B"]
+
+[theme.dark]
+primaryColor = "#14B8A6"
+backgroundColor = "#0B1120"
+secondaryBackgroundColor = "#111827"
+textColor = "#F1F5F9"
+borderColor = "#1E293B"
+greenColor = "#10B981"
+orangeColor = "#F59E0B"
+redColor = "#EF4444"
+blueColor = "#38BDF8"
+chartCategoricalColors = ["#14B8A6", "#38BDF8", "#818CF8", "#FBBF24", "#F87171", "#94A3B8"]
+
+[theme.light.sidebar]
+backgroundColor = "#F1F5F9"
+secondaryBackgroundColor = "#E2E8F0"
+
+[theme.dark.sidebar]
+backgroundColor = "#0F172A"
+secondaryBackgroundColor = "#1E293B"
